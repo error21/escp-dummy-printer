@@ -1,0 +1,32 @@
+# ESC/POS Dummy Printer Configuration
+
+network:
+  bindAddress: 127.0.0.1
+  port: 9100
+  maxConnections: 10
+  connectionTimeoutMs: 30000
+
+output:
+  outputDirectory: C:\out
+  saveRawData: false
+  pdf:
+    pageWidthMm: 80.0
+    marginMm: 5.0
+    fontFamily: MS Gothic
+    fontSize: 9.0
+    columnsPerLine: 42
+
+logging:
+  logDirectory: C:\logs\escpos2pdf
+  logLevel: Info
+  enableConsoleOutput: true
+  maxLogFileSizeMB: 10
+  keepLogDays: 30
+
+encoding:
+  defaultEncoding: cp932
+  detectionOrder:
+    - cp932
+    - auto
+    - utf-8
+    - cp437

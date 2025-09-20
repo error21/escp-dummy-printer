@@ -1,0 +1,153 @@
+# Distribution Package Configuration
+# Controls the behavior of the distribution package generation system
+
+package:
+  name: "ESC-POS-Dummy-Printer"
+  version: "1.0.0"
+  description: "Virtual printer for ESC/POS development"
+  author: "ESC/POS Dummy Printer Project"
+
+build:
+  configuration: "Release"
+  platform: "Any CPU"
+  solution_path: "EscPosDummyPrinter.sln"
+  msbuild_path: "/mnt/c/Program Files/Microsoft Visual Studio/2022/Preview/MSBuild/Current/Bin/amd64/MSBuild.exe"
+  skip_tests: false
+  parallel_build: true
+  verbosity: "minimal"
+
+files:
+  # Files to include in the distribution package
+  include_patterns:
+    - "src/bin/Release/*.exe"
+    - "src/bin/Release/*.dll"
+    - "config.yml"
+    - "Create-VirtualPrinter*.ps1"
+    - "Remove-VirtualPrinter.ps1"
+    - "Test-VirtualPrinter.ps1"
+    - "Simple-VirtualPrinter.ps1"
+    - "Run-As-Admin.bat"
+    - "TestJapaneseFont.exe"
+
+  # Files to exclude from the package
+  exclude_patterns:
+    - "*.pdb"
+    - "*.xml"
+    - "*Test*.dll"
+    - "*.vshost.*"
+    - "*.config.bak"
+    - "packages.config"
+    - "*.cache"
+
+  # Dependencies to collect automatically
+  auto_collect_dependencies: true
+
+  # Known dependencies (NuGet packages)
+  required_dependencies:
+    - "PdfSharp.dll"
+    - "YamlDotNet.dll"
+
+output:
+  # Distribution package output path
+  dist_path: "./dist"
+
+  # Clean output directory before generation
+  clean_output: true
+
+  # Create archive after generation
+  create_archive: false
+  archive_format: "zip"  # zip, tar, 7z
+
+  # Include debug information
+  include_debug_info: false
+
+validation:
+  # Maximum package size in MB
+  max_size_mb: 20
+
+  # Required files that must be present
+  required_files:
+    - "bin/EscPosDummyPrinter.exe"
+    - "bin/config.yml"
+    - "scripts/Create-VirtualPrinter.ps1"
+    - "scripts/Remove-VirtualPrinter.ps1"
+    - "scripts/Test-VirtualPrinter.ps1"
+    - "docs/README.md"
+    - "fonts/FONT-INFO.md"
+
+  # Run validation after package generation
+  auto_validate: true
+
+  # Generate validation report
+  generate_report: true
+
+  # Fail build on validation errors
+  fail_on_validation_error: true
+
+documentation:
+  # Automatically generate documentation
+  auto_generate: true
+
+  # Include build information in documents
+  include_build_info: true
+
+  # Template directory path
+  template_path: "./Templates"
+
+  # Document language
+  language: "ja"
+
+  # Generate multiple language versions
+  multi_language: false
+  languages:
+    - "ja"
+    - "en"
+
+logging:
+  # Log level: Debug, Info, Warning, Error
+  level: "Info"
+
+  # Log file path
+  log_file: "./build.log"
+
+  # Enable console output
+  console_output: true
+
+  # Rotate log files
+  rotate_logs: true
+  max_log_size_mb: 10
+  max_log_files: 5
+
+performance:
+  # Enable parallel processing where possible
+  parallel_processing: true
+
+  # Maximum parallel threads
+  max_threads: 4
+
+  # Enable incremental builds
+  incremental_build: true
+
+  # Enable file caching
+  enable_caching: true
+  cache_directory: "./cache"
+
+environment:
+  # Development mode settings
+  development_mode: false
+
+  # Skip certain validations in development
+  skip_dev_validations: false
+
+  # Additional debug output in development
+  debug_output: false
+
+# Environment variable overrides
+# These can be set to override configuration values:
+#
+# PACKAGE_OUTPUT_PATH     - Override output.dist_path
+# PACKAGE_BUILD_CONFIG    - Override build.configuration
+# PACKAGE_LOG_LEVEL       - Override logging.level
+# PACKAGE_SKIP_TESTS      - Override build.skip_tests
+# PACKAGE_CLEAN_OUTPUT    - Override output.clean_output
+# PACKAGE_MAX_SIZE_MB     - Override validation.max_size_mb
